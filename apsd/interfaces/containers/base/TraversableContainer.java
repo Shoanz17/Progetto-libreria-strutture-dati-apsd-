@@ -58,7 +58,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
 
   }
 
-  // IsEqual //TODO chiedi al prof del controllo size
+  // IsEqual //TODO chiedi al prof del controllo size e vedi se mettere this==con then true
   default boolean IsEqual(TraversableContainer<?, Data> con){
 
       if (con == null || !Size().equals(con.Size())) return false; //controllo veloce se passi null o sono di cardinalità diverse
