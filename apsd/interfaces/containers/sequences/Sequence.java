@@ -16,7 +16,7 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
 
   // GetAt
   default Data GetAt(Natural pos) {
-      Long index = ExcIfOutOfBound(pos);
+      long index = ExcIfOutOfBound(pos);
 
       ForwardIterator<Data> itr = FIterator();
       itr.Next(index);
@@ -48,7 +48,7 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
   }
 
   // IsInBound
-  default boolean IsInBound(Natural num) { return num != null && num.compareTo(Size()) <= 0; }
+  default boolean IsInBound(Natural num) { return num != null && num.compareTo(Size()) < 0; }
 
   // ExcIfOutOfBound
   default long ExcIfOutOfBound(Natural num) {

@@ -15,7 +15,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
   /* Specific member functions of TraversableContainer                        */
   /* ************************************************************************ */
 
-  // TraverseForward //TODO è vero che è true se si ferma e false se no?
+  // TraverseForward
   boolean TraverseForward(Predicate<Data> func);
 
   // TraverseBackward
@@ -60,6 +60,8 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
 
   // IsEqual //TODO chiedi al prof del controllo size e vedi se mettere this==con then true
   default boolean IsEqual(TraversableContainer<?, Data> con){
+
+      if( this == con ) return true;
 
       if (con == null || !Size().equals(con.Size())) return false; //controllo veloce se passi null o sono di cardinalità diverse
 
