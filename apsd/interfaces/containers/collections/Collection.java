@@ -1,14 +1,11 @@
 package apsd.interfaces.containers.collections;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.ClearableContainer;
-// import apsd.interfaces.containers.base.InsertableContainer;
-// import apsd.interfaces.containers.base.IterableContainer;
-// import apsd.interfaces.containers.base.RemovableContainer;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-// import apsd.interfaces.traits.Predicate;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.*;
+import apsd.interfaces.containers.iterators.ForwardIterator;
+import apsd.interfaces.traits.Predicate;
 
-public interface Collection<T, Data> {
+public interface Collection<T extends Collection<T, Data>, Data> extends ClearableContainer<T>, InsertableContainer<T, Data>, RemovableContainer<T, Data>, IterableContainer<T, Data> {
   // Must extend ClearableContainer, InsertableContainer, RemovableContainer, and IterableContainer.
   // T must have a recursive bound.
 
@@ -17,8 +14,24 @@ public interface Collection<T, Data> {
   /* ************************************************************************ */
 
   // InsertIfAbsent
+  default boolean InsertIfAbsent(Data dat) {
+      return dat != null && !Exists(dat) && Insert(dat);
+  }
+
   // RemoveOccurrences
   // Filter
+  default boolean Filter(Predicate<Data> fun) {
+      boolean flag = false;
+
+      if(fun != null) while(TraverseForward(dat ->
+              !fun.Apply(dat) && Remove(dat)
+      )) {
+          flag = true;
+      }
+
+      return flag;
+  }
+
   // Union
   // Difference
   // Intersection
