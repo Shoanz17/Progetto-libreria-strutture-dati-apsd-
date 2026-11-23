@@ -1,7 +1,9 @@
 package apsd.interfaces.containers.sequences;
 
 import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.IterableContainer;
 import apsd.interfaces.containers.base.ReallocableContainer;
+import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.iterators.ForwardIterator;
 
 public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableContainer<T>, MutableSequence<T, Data> {
@@ -112,7 +114,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
   // Size
   @Override
   default Natural Size() { //TODO chiedere al prof
-      return FoldForward((dat, acc) -> acc.Increment(), Natural.ZERO);
+      return MutableSequence.super.Size();
   }
 
   /* ************************************************************************ */
