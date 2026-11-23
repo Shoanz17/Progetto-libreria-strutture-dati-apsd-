@@ -131,7 +131,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
       T sub = Empty();
 
       if(longFrom <= longTo && longTo < Size().ToLong()) {
-          sub.Realloc(Natural.Of(longTo = longFrom + 1)); //realloca della grandezza che mi serve
+          sub.Realloc(Natural.Of(longTo - longFrom + 1)); //realloca della grandezza che mi serve
           int rdr = (int) longFrom, wrt = 0;
 
           while(rdr <= longTo) {

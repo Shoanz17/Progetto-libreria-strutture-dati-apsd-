@@ -1,14 +1,10 @@
 package apsd.interfaces.containers.collections;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.ClearableContainer;
-// import apsd.interfaces.containers.base.InsertableContainer;
-// import apsd.interfaces.containers.base.IterableContainer;
-// import apsd.interfaces.containers.base.RemovableContainer;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-// import apsd.interfaces.traits.Predicate;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.*;
+import apsd.interfaces.traits.Predicate;
 
-public interface Collection<T, Data> {
+public interface Collection<T extends Collection<T, Data>, Data> extends ClearableContainer<T>, InsertableContainer<T, Data>, RemovableContainer<T, Data>, IterableContainer<T, Data> {
   // Must extend ClearableContainer, InsertableContainer, RemovableContainer, and IterableContainer.
   // T must have a recursive bound.
 
@@ -17,16 +13,61 @@ public interface Collection<T, Data> {
   /* ************************************************************************ */
 
   // InsertIfAbsent
+  default boolean InsertIfAbsent(Data dat) {
+      return dat != null && !Exists(dat) && Insert(dat);
+  }
+
   // RemoveOccurrences
+  default void RemoveOccurrences(Data dat) {
+
+      if(dat != null) Filter(cur -> cur != dat);
+
+  }
+
   // Filter
+  default boolean Filter(Predicate<Data> fun) {
+      boolean flag = false;
+
+      if(fun != null) while(TraverseForward(dat ->
+              !fun.Apply(dat) && Remove(dat)
+      )) {
+          flag = true;
+      }
+
+      return flag;
+  }
+
   // Union
+  default void Union(Collection<?, Data> col) { //TODO ricontrollare per l'empty e per tutti gli altri metodi
+
+      if(col != null) AllInserted(col);
+
+  }
+
   // Difference
+  default void Difference(Collection<?, Data> col) {
+
+      AllRemoved(col);
+
+  }
+
   // Intersection
+  default void Intersection(Collection<?, Data> col) {
+      Filter(dat ->
+              Multiplicity(dat).compareTo(col.Multiplicity(dat)) <= 0
+      );
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
 
   // Clear
+  @Override
+  default void Clear() {
+
+      Filter(dat -> false);
+
+  }
 
 }
