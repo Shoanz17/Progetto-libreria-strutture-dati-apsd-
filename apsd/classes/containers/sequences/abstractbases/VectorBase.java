@@ -113,7 +113,8 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
       @Override
       public boolean IsValid() { //TODO potrei usare IsInBound
-          return cur >= 0 && cur < Size().ToLong();
+          //return cur >= 0 && cur < Size().ToLong();
+          return IsInBound(Natural.Of(cur));
       }
 
       @Override
@@ -156,7 +157,8 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
       @Override
       public boolean IsValid() {
-          return cur >= 0 && cur < Size().ToLong();
+          //return cur >= 0 && cur < Size().ToLong();
+          return IsInBound(Natural.Of(cur));
       }
 
       @Override

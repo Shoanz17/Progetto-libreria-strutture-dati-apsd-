@@ -32,7 +32,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   default void Grow(Natural dim) {
 
     if(dim == null) throw new NullPointerException("Numero naturale non può essere null");
-    this.Realloc(Natural.Of((long) (GROW_FACTOR * Capacity().ToLong()) + dim.ToLong()));
+    this.Realloc(Natural.Of((long) (GROW_FACTOR * (Capacity().ToLong() + dim.ToLong()))));
 
   }
 
