@@ -76,3 +76,60 @@ runtestfullacol: test
 runtestexer: test
 	$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
 	  --select-package zapsdtest.simpletest.apsd.classes.exercises
+
+VECTOR_SRC = \
+apsd/classes/utilities/Box.java \
+apsd/classes/utilities/MutableNatural.java \
+apsd/classes/utilities/Natural.java \
+apsd/interfaces/traits/Accumulator.java \
+apsd/interfaces/traits/Clearable.java \
+apsd/interfaces/traits/MutableReference.java \
+apsd/interfaces/traits/Predicate.java \
+apsd/interfaces/traits/Reallocable.java \
+apsd/interfaces/traits/Reference.java \
+apsd/interfaces/containers/iterators/Iterator.java \
+apsd/interfaces/containers/iterators/MutableIterator.java \
+apsd/interfaces/containers/iterators/ForwardIterator.java \
+apsd/interfaces/containers/iterators/BackwardIterator.java \
+apsd/interfaces/containers/iterators/MutableForwardIterator.java \
+apsd/interfaces/containers/iterators/MutableBackwardIterator.java \
+apsd/interfaces/containers/base/Container.java \
+apsd/interfaces/containers/base/ClearableContainer.java \
+apsd/interfaces/containers/base/TraversableContainer.java \
+apsd/interfaces/containers/base/IterableContainer.java \
+apsd/interfaces/containers/base/MutableIterableContainer.java \
+apsd/interfaces/containers/base/MembershipContainer.java \
+apsd/interfaces/containers/base/InsertableContainer.java \
+apsd/interfaces/containers/base/RemovableContainer.java \
+apsd/interfaces/containers/base/ReallocableContainer.java \
+apsd/interfaces/containers/base/ResizableContainer.java \
+apsd/interfaces/containers/sequences/Sequence.java \
+apsd/interfaces/containers/sequences/MutableSequence.java \
+apsd/interfaces/containers/sequences/Vector.java \
+apsd/classes/containers/sequences/abstractbases/VectorBase.java \
+apsd/classes/containers/sequences/abstractbases/LinearVectorBase.java \
+apsd/classes/containers/sequences/Vector.java \
+zapsdtest/testframework/containers/ContainerBaseTest.java \
+zapsdtest/testframework/containers/base/ContainerTest.java \
+zapsdtest/testframework/containers/base/ClearableContainerTest.java \
+zapsdtest/testframework/containers/base/TraversableContainerTest.java \
+zapsdtest/testframework/containers/base/IterableContainerTest.java \
+zapsdtest/testframework/containers/base/MutableIterableContainerTest.java \
+zapsdtest/testframework/containers/base/MembershipContainerTest.java \
+zapsdtest/testframework/containers/base/InsertableContainerTest.java \
+zapsdtest/testframework/containers/base/RemovableContainerTest.java \
+zapsdtest/testframework/containers/base/ReallocableContainerTest.java \
+zapsdtest/testframework/containers/base/ResizableContainerTest.java \
+zapsdtest/testframework/containers/sequences/SequenceTest.java \
+zapsdtest/testframework/containers/sequences/MutableSequenceTest.java \
+zapsdtest/testframework/containers/sequences/VectorTest.java \
+zapsdtest/simpletest/apsd/classes/containers/sequences/VectorITest.java \
+zapsdtest/simpletest/apsd/classes/containers/sequences/generic/XVectorITest.java \
+zapsdtest/simpletest/apsd/classes/containers/sequences/generic/XVectorTest.java
+
+vectortest:
+	$(JavaC) -Xlint:unchecked -cp .:$(JUnitL) $(VECTOR_SRC)
+
+runvector: vectortest
+	$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
+	  --select-class zapsdtest.simpletest.apsd.classes.containers.sequences.VectorITest

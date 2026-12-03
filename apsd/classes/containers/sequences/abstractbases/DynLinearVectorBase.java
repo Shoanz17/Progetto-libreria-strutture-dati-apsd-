@@ -97,12 +97,17 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   // Expand
   @Override
   public void Expand(Natural dim) { //TODO non ho capito molto
-      if(dim == null) throw new NullPointerException("Numero naturale non può essere null");
-
       Grow(dim);
       size += dim.ToLong();
   }
 
   // Reduce
+  @Override
+  public void Reduce(Natural dim) {
+      if(dim == null) throw new NullPointerException("Numero naturale non può essere null");
+
+      if(dim.ToLong() < size) size -= dim.ToLong();
+      Shrink();
+  }
 
 }
