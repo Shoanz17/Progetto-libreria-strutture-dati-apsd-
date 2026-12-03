@@ -113,8 +113,8 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
       @Override
       public boolean IsValid() { //TODO potrei usare IsInBound
-          //return cur >= 0 && cur < Size().ToLong();
-          return IsInBound(Natural.Of(cur));
+          return cur >= 0 && cur < Size().ToLong();
+          //return cur >= 0 && IsInBound(Natural.Of(cur));
       }
 
       @Override
@@ -139,7 +139,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
   // VectorBIterator
   protected class VectorBIterator implements MutableBackwardIterator<Data> {
 
-      protected long cur = Size().Decrement().ToLong();
+      protected long cur = Size().ToLong() - 1L; //TODO ricordarsi di controllare tutti i decrement perché quando è 0.Decrement crea erorri
 
       @Override
       public Data DataNPrev() {
@@ -157,13 +157,13 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
       @Override
       public boolean IsValid() {
-          //return cur >= 0 && cur < Size().ToLong();
-          return IsInBound(Natural.Of(cur));
+          return cur >= 0 && cur < Size().ToLong();
+          //return cur >= 0 && IsInBound(Natural.Of(cur));
       }
 
       @Override
       public void Reset() {
-          cur = Size().Decrement().ToLong();
+          cur = Size().ToLong() - 1L;
 
       }
 
