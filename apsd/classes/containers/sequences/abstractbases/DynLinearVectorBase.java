@@ -105,8 +105,9 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   @Override
   public void Reduce(Natural dim) {
       if(dim == null) throw new NullPointerException("Numero naturale non può essere null");
+      if(dim.ToLong() > size) throw new ArithmeticException("La size non può essere negativa");
 
-      if(dim.ToLong() < size) size -= dim.ToLong();
+      size -= dim.ToLong();
       Shrink();
   }
 
