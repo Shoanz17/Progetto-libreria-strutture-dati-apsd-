@@ -60,7 +60,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
       int min = Math.min(arr.length, oldarr.length);
 
       for(int i = 0; i < min; i++) {
-          arr[i] = oldarr[(int) ((oldstart + i) % Capacity().ToLong())];
+          arr[i] = oldarr[(int) ((oldstart + i) % oldarr.length)];
       }
   }
 

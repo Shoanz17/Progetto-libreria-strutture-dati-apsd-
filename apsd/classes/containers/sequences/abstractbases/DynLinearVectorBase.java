@@ -110,5 +110,4 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
       size -= dim.ToLong();
       Shrink();
   }
-
 }
