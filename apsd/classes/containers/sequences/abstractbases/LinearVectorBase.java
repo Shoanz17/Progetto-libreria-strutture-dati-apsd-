@@ -43,7 +43,7 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
       Data[] oldarr = arr;
       ArrayAlloc(newsize);
 
-      int min = (arr.length < oldarr.length) ? arr.length : oldarr.length;
+      int min = Math.min(arr.length, oldarr.length);
 
       for(int i = 0; i < min; i++) {
           arr[i] = oldarr[i];

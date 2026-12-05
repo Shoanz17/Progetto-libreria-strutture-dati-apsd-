@@ -81,7 +81,7 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
       Data[] oldarr = arr;
       ArrayAlloc(newsize);
 
-      int min = (arr.length < oldsize) ? arr.length : oldsize;
+      int min = Math.min(arr.length, oldsize);
 
       for(int i = 0; i < min; i++) {
           arr[i] = oldarr[i];
