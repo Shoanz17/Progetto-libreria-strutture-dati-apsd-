@@ -198,3 +198,24 @@ dynvectortest:
 rundynvector: dynvectortest
 	$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
 	  --select-class zapsdtest.simpletest.apsd.classes.containers.sequences.DynVectorITest
+
+SEQ_SRC = \
+apsd/classes/utilities/*.java \
+apsd/interfaces/traits/*.java \
+apsd/interfaces/containers/iterators/*.java \
+apsd/interfaces/containers/base/*.java \
+apsd/interfaces/containers/sequences/*.java \
+apsd/classes/containers/sequences/abstractbases/*.java \
+apsd/classes/containers/sequences/*.java \
+zapsdtest/testframework/containers/ContainerBaseTest.java \
+zapsdtest/testframework/containers/base/*.java \
+zapsdtest/testframework/containers/sequences/*.java \
+zapsdtest/simpletest/apsd/classes/containers/sequences/*.java \
+zapsdtest/simpletest/apsd/classes/containers/sequences/generic/*.java
+
+seqtest:
+	$(JavaC) -Xlint:unchecked -cp .:$(JUnitL) $(SEQ_SRC)
+
+runseq: seqtest
+	$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
+	  --select-package zapsdtest.simpletest.apsd.classes.containers.sequences
