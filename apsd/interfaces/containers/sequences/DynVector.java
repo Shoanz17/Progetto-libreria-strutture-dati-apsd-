@@ -14,14 +14,11 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
   // InsertAt
   @Override
   default void InsertAt(Data dat, Natural pos) {
-      if(pos != null) {
+      if(pos == null || pos.compareTo(Size()) > 0) throw new IndexOutOfBoundsException("Indice inserito è fuori dal limite");      
 
-          if(pos.compareTo(Size()) <= 0) {
-              Expand();
-              ShiftRight(pos);
-              SetAt(dat, pos);
-          }
-      }
+      Expand();
+      ShiftRight(pos);
+      SetAt(dat, pos);
   }
 
   /* ************************************************************************ */
@@ -31,17 +28,12 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
   // AtNRemove
   @Override
   default Data AtNRemove(Natural pos) {
-      if(pos != null) {
+      ExcIfOutOfBound(pos);
 
-          if(pos.compareTo(Size()) < 0) {
-              Data dat = GetAt(pos);
-              ShiftLeft(pos.Increment());
-              Shrink();
-              return dat;
-          }
-      }
-
-      return null;
+      Data dat = GetAt(pos);
+      ShiftLeft(pos.Increment());
+      Reduce(Natural.ONE);
+      return dat;
   }
 
   /* ************************************************************************ */

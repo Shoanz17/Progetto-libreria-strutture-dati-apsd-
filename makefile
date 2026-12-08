@@ -219,3 +219,39 @@ seqtest:
 runseq: seqtest
 	$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
 	  --select-package zapsdtest.simpletest.apsd.classes.containers.sequences
+
+
+LIST_SRC = \
+apsd/classes/utilities/*.java \
+apsd/interfaces/traits/*.java \
+apsd/interfaces/containers/iterators/*.java \
+apsd/interfaces/containers/base/*.java \
+apsd/interfaces/containers/sequences/*.java \
+apsd/classes/containers/sequences/abstractbases/*.java \
+apsd/classes/containers/sequences/*.java \
+apsd/interfaces/containers/collections/Collection.java \
+apsd/interfaces/containers/collections/Chain.java \
+apsd/interfaces/containers/collections/List.java \
+apsd/classes/containers/collections/concretecollections/bases/LLNode.java \
+apsd/classes/containers/collections/concretecollections/bases/LLChainBase.java \
+apsd/classes/containers/collections/concretecollections/bases/VChainBase.java \
+apsd/classes/containers/collections/concretecollections/LLList.java \
+apsd/classes/containers/collections/concretecollections/VList.java \
+zapsdtest/testframework/containers/ContainerBaseTest.java \
+zapsdtest/testframework/containers/base/*.java \
+zapsdtest/testframework/containers/sequences/*.java \
+zapsdtest/testframework/containers/collections/CollectionTest.java \
+zapsdtest/testframework/containers/collections/ChainTest.java \
+zapsdtest/testframework/containers/collections/ListTest.java \
+zapsdtest/simpletest/apsd/classes/containers/collections/concretecollections/generic/XListTest.java \
+zapsdtest/simpletest/apsd/classes/containers/collections/concretecollections/generic/XListITest.java \
+zapsdtest/simpletest/apsd/classes/containers/collections/concretecollections/LLListITest.java \
+zapsdtest/simpletest/apsd/classes/containers/collections/concretecollections/VListITest.java
+
+listtest:
+		$(JavaC) -Xlint:unchecked -cp .:$(JUnitL) $(LIST_SRC)
+
+runlist: listtest
+		$(JavaVM) -jar $(JUnitC) execute --details tree --class-path . \
+		 --select-class zapsdtest.simpletest.apsd.classes.containers.collections.concretecollections.LLListITest \
+		 --select-class zapsdtest.simpletest.apsd.classes.containers.collections.concretecollections.VListITest

@@ -22,7 +22,7 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 
   // RemoveFirst
   default void RemoveFirst() {
-      RemoveAt(Natural.ZERO);
+      FirstNRemove();
   }
 
   // FirstNRemove
@@ -32,7 +32,7 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 
   // RemoveLast
   default void RemoveLast() {
-      RemoveAt(IsEmpty() ? Natural.ZERO : Size().Decrement());
+      LastNRemove();
   }
 
   // LastNRemove
