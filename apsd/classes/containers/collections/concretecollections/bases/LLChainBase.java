@@ -10,6 +10,7 @@ import apsd.interfaces.containers.iterators.BackwardIterator;
 import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.containers.iterators.MutableBackwardIterator;
 import apsd.interfaces.containers.iterators.MutableForwardIterator;
+import apsd.interfaces.traits.Predicate;
 
 // import apsd.classes.containers.sequences.Vector;
 // import apsd.classes.utilities.Box;
@@ -111,7 +112,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     public ListBRefIterator(ListBRefIterator ref) {
       cur = ref.cur;
-      arr = new Vector<>(ref.arr);
+      arr = (ref.arr != null) ? new Vector<>(ref.arr) : null;
     }
 
 		@Override
@@ -264,7 +265,15 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   // ListBIterator
   protected class ListBIterator implements MutableBackwardIterator<Data> { // TODO forse Mutable
 
-    protected final BackwardIterator<Box<LLNode<Data>>> itr = BRefIterator();
+    protected final BackwardIterator<Box<LLNode<Data>>> itr;
+
+    public ListBIterator() {
+      itr = BRefIterator();
+    }
+
+    public ListBIterator(ListBIterator itr1) { 
+      itr = itr1.itr;
+    }
 
     @Override
     public boolean IsValid() {
@@ -321,6 +330,29 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   }
 
   // SubSequence
+  @Override
+  public T SubSequence(Natural from, Natural to) {
+    long longFrom = ExcIfOutOfBound(from);
+    long longTo = ExcIfOutOfBound(to);
+
+    T sub = Empty();
+
+    if(longFrom <= longTo) {
+      final Box<Long> index = new Box<>(0L);
+
+      TraverseForward(dat -> {
+        long i = index.Get();
+
+        if(i > longTo) return true;
+        if(i >= longFrom) sub.Insert(dat);
+
+        index.Set(i + 1);
+        return false;
+      });
+    }
+
+    return sub;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from RemovableAtSequence              */
@@ -378,12 +410,13 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     BackwardIterator<Box<LLNode<Data>>> itr = BRefIterator();
     Box<LLNode<Data>> lastBox = itr.DataNPrev();
+    Data dat = lastBox.Get().Get();
 
     lastBox.Set(null);
     tailref.Set(itr.GetCurrent().Get());
 
     size.Decrement();
-    return lastBox.Get().Get();
+    return dat;
   }
 
   //RemoveLast
@@ -397,5 +430,31 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
 
   // Filter
+  @Override
+  public boolean Filter(Predicate<Data> fun) {
+    if(fun == null) return false;
+
+    long oldsize = size.ToLong();
+    ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
+    LLNode<Data> prev = null;
+
+    while(itr.IsValid()) {
+      Box<LLNode<Data>> cur = itr.GetCurrent();
+      LLNode<Data> node = cur.Get();
+
+      if(!fun.Apply(node.Get())) {
+        cur.Set(node.GetNext().Get());
+        size.Decrement();
+
+        if(tailref.Get() == node) tailref.Set(prev);
+
+      } else {
+        prev = node;
+        itr.Next();
+      }
+    }
+
+    return oldsize != size.ToLong();
+  }
 
 }
