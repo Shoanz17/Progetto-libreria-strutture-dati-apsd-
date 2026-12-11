@@ -121,15 +121,14 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
   // SubSequence
   @Override
   default T SubSequence(Natural from, Natural to) { //TODO ho copiato da subsequence di insertableAtSequence ma penso sia sbagliato
-      if(from == null || to == null) throw new NullPointerException("Numeoro naturale non può essere null");
+      T sub = Empty();
+      if (!IsInBound(from) || !IsInBound(to)) return sub;
 
       long longFrom = from.ToLong(), longTo = to.ToLong();
 
-      T sub = Empty();
-
-      if(longFrom <= longTo && longTo < Size().ToLong()) {
+      if(longFrom <= longTo) {
           sub.Realloc(Natural.Of(longTo - longFrom + 1)); //realloca della grandezza che mi serve
-          int rdr = (int) longFrom, wrt = 0;
+          long rdr = longFrom, wrt = 0;
 
           while(rdr <= longTo) {
               sub.SetAt(GetAt(Natural.Of(rdr)), Natural.Of(wrt));
@@ -140,7 +139,6 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
       }
 
       return sub;
-
   }
 
 }

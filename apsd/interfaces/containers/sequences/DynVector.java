@@ -51,7 +51,17 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
   // SubSequence
   @Override
   default T SubSequence(Natural from, Natural to) {
-      return Vector.super.SubSequence(from, to);
-  }
+      T sub = Empty();
+      if (!IsInBound(from) || !IsInBound(to)) return sub;
 
+      long longFrom = from.ToLong();
+      long longTo = to.ToLong();
+
+      while (longFrom <= longTo) {
+          sub.InsertLast(GetAt(Natural.Of(longFrom)));
+          longFrom++;
+      }
+
+      return sub;
+  }
 }

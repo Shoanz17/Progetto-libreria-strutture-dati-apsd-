@@ -12,6 +12,7 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
 
   // IsEqual
   default boolean IsEqual(Set<?, Data> set) {
+      if(set == null) return false;
 
       return set == this || Size().equals(set.Size()) && !TraverseForward(dat -> !set.Exists(dat));
 
@@ -24,8 +25,9 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
   // IsEqual
   @Override
   default boolean IsEqual(TraversableContainer<?, Data> con) {
+      if(con == null) return false;
 
-      return Size().equals(con.Size()) && !TraverseForward(dat -> !con.Multiplicity(dat).IsOne());
+      return con == this || Size().equals(con.Size()) && !TraverseForward(dat -> !con.Multiplicity(dat).IsOne());
 
   }
 
@@ -37,7 +39,7 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
   @Override
   default void Intersection(Collection<?, Data> col) {
 
-      if(col != this) Filter(dat -> col.Exists(dat));
+      if(col != null && col != this) Filter(dat -> col.Exists(dat));
 
   }
 

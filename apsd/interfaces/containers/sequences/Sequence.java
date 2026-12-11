@@ -59,8 +59,9 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
 
   // IsEqual
   default boolean IsEqual(Sequence<?, Data> seq) { //TODO chiedi al prof del controllo size e vedi se mettere this==con then true
-
+      if ( seq == null ) return false;
       if ( this == seq ) return true;
+      if ( !Size().equals(seq.Size()) ) return false;
 
       ForwardIterator<Data> itr1 = FIterator();
       ForwardIterator<Data> itr2 = seq.FIterator();

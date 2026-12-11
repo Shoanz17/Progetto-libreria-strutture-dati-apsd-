@@ -36,9 +36,7 @@ public interface SortedChain<T extends SortedChain<T, Data>, Data extends Compar
           }
     }
 
-    while (i < Size().ToLong()) {
-      RemoveAt(Natural.Of(i));
-    }
+    while (i < Size().ToLong()) RemoveAt(Natural.Of(i));
   }
   
   /* ************************************************************************ */

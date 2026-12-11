@@ -94,8 +94,12 @@ public class WStack<Data> implements Stack<WStack<Data>, Data> {
 
   // SwapTop
   @Override
-  public void SwapTop(Data dat) { //TODO se il dato è null va eliminato o no op?
-    if(lst.IsEmpty()) return;
+  public void SwapTop(Data dat) { 
+    if(lst.IsEmpty()) {
+      if(dat != null) lst.InsertFirst(dat);
+
+      return;
+    }
 
     if(dat == null) lst.RemoveFirst();
       else lst.SetFirst(dat);
@@ -104,7 +108,11 @@ public class WStack<Data> implements Stack<WStack<Data>, Data> {
   // TopNSwap
   @Override
   public Data TopNSwap(Data dat) {
-    if(lst.IsEmpty()) return null;
+    if(lst.IsEmpty()) {
+      if(dat != null) lst.InsertFirst(dat);
+
+      return null;
+    }
 
     if(dat == null) return lst.FirstNRemove();
 

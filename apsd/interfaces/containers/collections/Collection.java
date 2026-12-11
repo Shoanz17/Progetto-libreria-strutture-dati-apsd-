@@ -20,7 +20,7 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
   // RemoveOccurrences
   default void RemoveOccurrences(Data dat) {
 
-      if(dat != null) Filter(cur -> cur != dat);
+      if(dat != null) Filter(cur -> !dat.equals(cur));
 
   }
 
@@ -40,12 +40,17 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
   // Union
   default void Union(Collection<?, Data> col) { //TODO ricontrollare per l'empty e per tutti gli altri metodi
 
-      if(col != null) AllInserted(col);
+      if(col != null && col != this) AllInserted(col);
 
   }
 
   // Difference
   default void Difference(Collection<?, Data> col) {
+      if(col == null) return;
+      if(col == this) {
+          Clear();
+          return;
+      }
 
       AllRemoved(col);
 
@@ -53,6 +58,8 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
 
   // Intersection
   default void Intersection(Collection<?, Data> col) {
+      if(col == null || col == this) return;  
+
       Filter(dat ->
               Multiplicity(dat).compareTo(col.Multiplicity(dat)) <= 0
       );

@@ -332,10 +332,11 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   // SubSequence
   @Override
   public T SubSequence(Natural from, Natural to) {
-    long longFrom = ExcIfOutOfBound(from);
-    long longTo = ExcIfOutOfBound(to);
-
     T sub = Empty();
+    if (!IsInBound(from) || !IsInBound(to)) return sub;
+
+    long longFrom = from.ToLong();
+    long longTo = to.ToLong();
 
     if(longFrom <= longTo) {
       final Box<Long> index = new Box<>(0L);
