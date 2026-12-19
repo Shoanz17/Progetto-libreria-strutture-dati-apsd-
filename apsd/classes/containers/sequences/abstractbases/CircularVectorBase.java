@@ -111,7 +111,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
       }
 
       //CircularShiftLeft, sposto verso destra [0, count-1] partendo dalla fine
-      long count = Math.max(0L, longPos - longNum);
+      long count = (0L >= longPos - longNum) ? 0L : longPos - longNum;
       long newStart = (start + longNum) % longCapacity;
       long rdr = (start + count - 1 + longCapacity) % longCapacity;
       long wrt = (newStart + count - 1 + longCapacity) % longCapacity;
