@@ -64,10 +64,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     public ListFRefIterator() {}
 
-    public ListFRefIterator(Box<LLNode<Data>> ref) { //TODO forse inutile
-      cur = ref;
-    }
-
 		@Override
 		public boolean IsValid() {
       return !cur.IsNull();
@@ -108,11 +104,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     public ListBRefIterator() {
       Reset();
-    }
-
-    public ListBRefIterator(ListBRefIterator ref) {
-      cur = ref.cur;
-      arr = (ref.arr != null) ? new Vector<>(ref.arr) : null;
     }
 
 		@Override
@@ -224,10 +215,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
       itr = FRefIterator();
     }
 
-    public ListFIterator(ListFIterator itr1) { //TODO potrebbe non servire
-      itr = itr1.itr;
-    }
-
 		@Override
 		public boolean IsValid() {
 			return itr.IsValid();
@@ -269,10 +256,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     public ListBIterator() {
       itr = BRefIterator();
-    }
-
-    public ListBIterator(ListBIterator itr1) { 
-      itr = itr1.itr;
     }
 
     @Override

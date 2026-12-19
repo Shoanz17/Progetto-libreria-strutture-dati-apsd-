@@ -120,7 +120,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
 
   // SubSequence
   @Override
-  default T SubSequence(Natural from, Natural to) { //TODO ho copiato da subsequence di insertableAtSequence ma penso sia sbagliato
+  default T SubSequence(Natural from, Natural to) {
       T sub = Empty();
       if (!IsInBound(from) || !IsInBound(to)) return sub;
 
